@@ -35,12 +35,24 @@ class CrossStitchTracker {
         // 初始化画布
         this.canvas = document.getElementById('gridCanvas');
         this.ctx = this.canvas.getContext('2d');
+        // 覆盖层用于十字准星
+        const wrapper = this.canvas.parentElement;
+        wrapper.style.position = 'relative';
+        this.overlayCanvas = document.createElement('canvas');
+        this.overlayCanvas.style.position = 'absolute';
+        this.overlayCanvas.style.top = '0';
+        this.overlayCanvas.style.left = '0';
+        this.overlayCanvas.style.pointerEvents = 'none';
+        this.overlayCanvas.width = this.canvas.width;
+        this.overlayCanvas.height = this.canvas.height;
+        wrapper.appendChild(this.overlayCanvas);
+        this.overlayCtx = this.overlayCanvas.getContext('2d');
         
         // 绑定事件
         this.bindEvents();
         
         // 自动保存
-        setInterval(() => this.autoSave(), 30000);
+        setInterval(() => this.autoSave(), 3000);
     }
     
     bindEvents() {
@@ -125,6 +137,12 @@ class CrossStitchTracker {
         
         // 设置滚动区域
         container.style.overflow = 'auto';
+
+        // 同步覆盖层尺寸
+        if (this.overlayCanvas) {
+            this.overlayCanvas.width = this.canvas.width;
+            this.overlayCanvas.height = this.canvas.height;
+        }
     }
     
     // 绘制网格
@@ -140,6 +158,11 @@ class CrossStitchTracker {
         // 设置画布尺寸
         this.canvas.width = totalWidth;
         this.canvas.height = totalHeight;
+        // 同步覆盖层尺寸，确保十字线覆盖整个格子画板
+        if (this.overlayCanvas) {
+            this.overlayCanvas.width = this.canvas.width;
+            this.overlayCanvas.height = this.canvas.height;
+        }
         
         // 绘制标尺背景
         this.ctx.fillStyle = this.colors.background;
@@ -318,7 +341,8 @@ class CrossStitchTracker {
         const newStatus = currentStatus === 1 ? 0 : 1;
         this.gridData[key] = newStatus;
         
-        this.drawCell(cell.x, cell.y);
+        // 重新绘制整个网格以正确刷新共享边框
+        this.drawGrid();
         this.updateStats();
         this.updateLastSelected(cell.x, cell.y);
         this.addClickEffect(event.clientX, event.clientY, this.colors.completed);
@@ -336,7 +360,8 @@ class CrossStitchTracker {
         const newStatus = currentStatus === 2 ? 0 : 2;
         this.gridData[key] = newStatus;
         
-        this.drawCell(cell.x, cell.y);
+        // 重新绘制整个网格以正确刷新共享边框
+        this.drawGrid();
         this.updateStats();
         this.updateLastSelected(cell.x, cell.y);
         this.addClickEffect(event.clientX, event.clientY, this.colors.partial);
@@ -346,6 +371,11 @@ class CrossStitchTracker {
     onMouseMove(event) {
         const cell = this.getCellFromCoords(event.clientX, event.clientY);
         this.canvas.style.cursor = cell ? 'pointer' : 'default';
+        if (cell) {
+            this.drawCrosshair(cell.x, cell.y);
+        } else {
+            this.clearOverlay();
+        }
     }
     
     // 添加点击效果
@@ -469,6 +499,40 @@ class CrossStitchTracker {
         // alert(`已随机选择点 (${x}, ${y}) 并将其设置为蓝色！`);
     }
 
+    // 十字准星绘制
+    drawCrosshair(cellX, cellY) {
+        if (!this.overlayCtx) return;
+        const ctx = this.overlayCtx;
+        this.clearOverlay();
+        ctx.strokeStyle = '#ff0000'; // 红色
+        ctx.lineWidth = 1.5;
+
+        const centerX = this.rulerSize + cellX * this.cellSize + this.cellSize / 2;
+        const centerY = this.rulerSize + cellY * this.cellSize + this.cellSize / 2;
+        const gridLeft = this.rulerSize;
+        const gridTop = this.rulerSize;
+        const gridRight = this.rulerSize + this.width * this.cellSize;
+        const gridBottom = this.rulerSize + this.height * this.cellSize;
+
+        // 横线
+        ctx.beginPath();
+        ctx.moveTo(gridLeft, centerY);
+        ctx.lineTo(gridRight, centerY);
+        ctx.stroke();
+
+        // 竖线
+        ctx.beginPath();
+        ctx.moveTo(centerX, gridTop);
+        ctx.lineTo(centerX, gridBottom);
+        ctx.stroke();
+    }
+
+    clearOverlay() {
+        if (this.overlayCtx && this.overlayCanvas) {
+            this.overlayCtx.clearRect(0, 0, this.overlayCanvas.width, this.overlayCanvas.height);
+        }
+    }
+
     // 更新“上一个选中格子”显示
     updateLastSelected(x, y) {
         const el = document.getElementById('lastSelectedCell');
@@ -515,6 +579,14 @@ let tracker = null;
 // 页面加载完成后初始化
 document.addEventListener('DOMContentLoaded', () => {
     tracker = new CrossStitchTracker();
+    // 首页自动识别 localStorage 缓存并加载
+    try {
+        if (tracker.loadAutoSave && tracker.loadAutoSave()) {
+            tracker.showWorkPage();
+        }
+    } catch (e) {
+        console.warn('自动加载缓存失败:', e);
+    }
     
     // 添加点击效果的CSS动画
     const style = document.createElement('style');

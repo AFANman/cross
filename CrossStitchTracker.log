@@ -21,3 +21,49 @@
 2025-10-12 14:56:50,208 - INFO - 127.0.0.1 - - [12/Oct/2025 14:56:50] "[36mGET /styles.css HTTP/1.1[0m" 304 -
 2025-10-12 14:56:50,269 - INFO - 127.0.0.1 - - [12/Oct/2025 14:56:50] "GET /script.js HTTP/1.1" 200 -
 2025-10-12 14:56:50,281 - INFO - 127.0.0.1 - - [12/Oct/2025 14:56:50] "[33mGET /@vite/client HTTP/1.1[0m" 404 -
+2025-10-12 16:09:14,537 - INFO - 日志文件位置: F:\Code\Trae\projects\cross\cross\CrossStitchTracker.log
+2025-10-12 16:09:14,537 - INFO - 应用目录: F:\Code\Trae\projects\cross\cross
+2025-10-12 16:09:14,537 - INFO - 是否为打包版本: False
+2025-10-12 16:09:14,537 - INFO - 启动器初始化成功
+2025-10-12 16:09:14,538 - INFO - 开始启动HTTP服务器
+2025-10-12 16:09:14,538 - INFO - 切换到应用目录: F:\Code\Trae\projects\cross\cross
+2025-10-12 16:09:14,539 - INFO - 当前工作目录已切换到: F:\Code\Trae\projects\cross\cross
+2025-10-12 16:09:14,539 - INFO - 列出应用目录内容: ['.git', '.gitignore', 'build', 'build_exe.py', 'CrossStitchTracker.log', 'CrossStitchTracker.spec', 'CrossStitchTracker_Debug.spec', 'cross_stitch_data', 'cross_stitch_launcher.spec', 'cross_stitch_tracker.py', 'cross_stitch_tracker.spec', 'dist', 'index.html', 'launcher.py', 'README.md', 'requirements.txt', 'script.js', 'styles.css', '使用说明.md', '十字绣追踪器.spec']
+2025-10-12 16:09:14,539 - INFO - 查找可用端口
+2025-10-12 16:09:14,542 - INFO - 找到可用端口: 8000
+2025-10-12 16:09:14,544 - INFO - Flask应用创建成功
+2025-10-12 16:09:14,544 - INFO - 启动Flask服务器线程
+2025-10-12 16:09:14,545 - INFO - Flask服务器线程启动成功
+2025-10-12 16:09:14,574 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://localhost:8000
+2025-10-12 16:09:14,574 - INFO - [33mPress CTRL+C to quit[0m
+2025-10-12 16:09:16,216 - INFO - 127.0.0.1 - - [12/Oct/2025 16:09:16] "GET / HTTP/1.1" 200 -
+2025-10-12 16:09:16,234 - INFO - 127.0.0.1 - - [12/Oct/2025 16:09:16] "GET /styles.css HTTP/1.1" 200 -
+2025-10-12 16:09:16,411 - INFO - 127.0.0.1 - - [12/Oct/2025 16:09:16] "GET /script.js HTTP/1.1" 200 -
+2025-10-12 16:09:18,031 - INFO - 127.0.0.1 - - [12/Oct/2025 16:09:18] "GET /?ide_webview_request_time=1760253325257 HTTP/1.1" 200 -
+2025-10-12 16:09:18,048 - INFO - 127.0.0.1 - - [12/Oct/2025 16:09:18] "GET /styles.css HTTP/1.1" 200 -
+2025-10-12 16:09:18,341 - INFO - 127.0.0.1 - - [12/Oct/2025 16:09:18] "GET /script.js HTTP/1.1" 200 -
+2025-10-12 16:09:18,359 - INFO - 127.0.0.1 - - [12/Oct/2025 16:09:18] "[33mGET /@vite/client HTTP/1.1[0m" 404 -
+2025-10-12 16:11:30,747 - INFO - 日志文件位置: F:\Code\Trae\projects\cross\cross\CrossStitchTracker.log
+2025-10-12 16:11:30,748 - INFO - 应用目录: F:\Code\Trae\projects\cross\cross
+2025-10-12 16:11:30,748 - INFO - 是否为打包版本: False
+2025-10-12 16:11:30,748 - INFO - 启动器初始化成功
+2025-10-12 16:11:30,749 - INFO - 开始启动HTTP服务器
+2025-10-12 16:11:30,749 - INFO - 切换到应用目录: F:\Code\Trae\projects\cross\cross
+2025-10-12 16:11:30,749 - INFO - 当前工作目录已切换到: F:\Code\Trae\projects\cross\cross
+2025-10-12 16:11:30,750 - INFO - 列出应用目录内容: ['.git', '.gitignore', 'build', 'build_exe.py', 'CrossStitchTracker.log', 'CrossStitchTracker.spec', 'CrossStitchTracker_Debug.spec', 'cross_stitch_data', 'cross_stitch_launcher.spec', 'cross_stitch_tracker.py', 'cross_stitch_tracker.spec', 'dist', 'index.html', 'launcher.py', 'README.md', 'requirements.txt', 'script.js', 'styles.css', '使用说明.md', '十字绣追踪器.spec']
+2025-10-12 16:11:30,750 - INFO - 查找可用端口
+2025-10-12 16:11:30,753 - INFO - 找到可用端口: 8000
+2025-10-12 16:11:30,754 - INFO - Flask应用创建成功
+2025-10-12 16:11:30,754 - INFO - 启动Flask服务器线程
+2025-10-12 16:11:30,755 - INFO - Flask服务器线程启动成功
+2025-10-12 16:11:30,765 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://localhost:8000
+2025-10-12 16:11:30,766 - INFO - [33mPress CTRL+C to quit[0m
+2025-10-12 16:11:32,420 - INFO - 127.0.0.1 - - [12/Oct/2025 16:11:32] "[36mGET / HTTP/1.1[0m" 304 -
+2025-10-12 16:11:32,438 - INFO - 127.0.0.1 - - [12/Oct/2025 16:11:32] "[36mGET /styles.css HTTP/1.1[0m" 304 -
+2025-10-12 16:11:32,625 - INFO - 127.0.0.1 - - [12/Oct/2025 16:11:32] "GET /script.js HTTP/1.1" 200 -
+2025-10-12 16:11:34,743 - INFO - 127.0.0.1 - - [12/Oct/2025 16:11:34] "GET /?ide_webview_request_time=1760256694437 HTTP/1.1" 200 -
+2025-10-12 16:11:34,993 - INFO - 127.0.0.1 - - [12/Oct/2025 16:11:34] "[36mGET /styles.css HTTP/1.1[0m" 304 -
+2025-10-12 16:11:35,053 - INFO - 127.0.0.1 - - [12/Oct/2025 16:11:35] "GET /script.js HTTP/1.1" 200 -
+2025-10-12 16:11:35,063 - INFO - 127.0.0.1 - - [12/Oct/2025 16:11:35] "[33mGET /@vite/client HTTP/1.1[0m" 404 -
