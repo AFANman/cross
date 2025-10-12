@@ -1,0 +1,33 @@
+# Python cache and virtual env
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+
+# PyInstaller build artifacts
+build/
+dist/
+*.spec
+*.exe
+*.dll
+*.bin
+
+# Logs and temporary files
+*.log
+*.tmp
+*.cache
+
+# Project-specific data outputs
+cross_stitch_data/
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# IDE settings (optional)
+.vscode/
+.idea/

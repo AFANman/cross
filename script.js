@@ -320,6 +320,7 @@ class CrossStitchTracker {
         
         this.drawCell(cell.x, cell.y);
         this.updateStats();
+        this.updateLastSelected(cell.x, cell.y);
         this.addClickEffect(event.clientX, event.clientY, this.colors.completed);
     }
     
@@ -337,6 +338,7 @@ class CrossStitchTracker {
         
         this.drawCell(cell.x, cell.y);
         this.updateStats();
+        this.updateLastSelected(cell.x, cell.y);
         this.addClickEffect(event.clientX, event.clientY, this.colors.partial);
     }
     
@@ -457,13 +459,22 @@ class CrossStitchTracker {
         const y = Math.floor(Math.random() * this.height);
         const key = `${x}_${y}`;
         
-        this.gridData[key] = 1; // 设置为完成状态 (蓝色)
+        this.gridData[key] = 2; // 设置为完成状态 (蓝色)
         
         this.drawGrid();
         this.updateStats();
         this.autoSave();
+        this.updateLastSelected(x, y);
         
-        alert(`已随机选择点 (${x}, ${y}) 并将其设置为蓝色！`);
+        // alert(`已随机选择点 (${x}, ${y}) 并将其设置为蓝色！`);
+    }
+
+    // 更新“上一个选中格子”显示
+    updateLastSelected(x, y) {
+        const el = document.getElementById('lastSelectedCell');
+        if (el) {
+            el.textContent = `x: ${x}, y: ${y}`;
+        }
     }
     
     // 自动保存
