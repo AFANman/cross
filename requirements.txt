@@ -1,0 +1,13 @@
+# 十字绣完成度统计软件依赖包
+# 
+# 安装方法：
+# pip install -r requirements.txt
+
+# 打包工具
+pyinstaller>=5.0.0
+
+# Web框架
+Flask>=3.0.0
+
+# 注意：tkinter是Python标准库的一部分，无需单独安装
+# 其他依赖（json, os, random, datetime）也都是标准库的一部分

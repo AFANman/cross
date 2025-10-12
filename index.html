@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>十字绣完成度统计软件</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 首页 -->
+    <div id="homePage" class="page active">
+        <div class="container">
+            <div class="title-section">
+                <h1 class="main-title">十字绣完成度统计软件</h1>
+                <p class="subtitle">轻松跟踪您的十字绣进度</p>
+            </div>
+            
+            <div class="button-section">
+                <button class="main-button primary" onclick="showConfigPage()">
+                    <span class="button-icon">✨</span>
+                    新的十字绣
+                </button>
+                <button class="main-button secondary" onclick="loadProject()">
+                    <span class="button-icon">📁</span>
+                    加载项目
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 配置页面 -->
+    <div id="configPage" class="page">
+        <div class="container">
+            <div class="config-card">
+                <h2 class="config-title">创建新项目</h2>
+                <p class="config-subtitle">设置您的十字绣项目参数</p>
+                
+                <div class="config-form">
+                    <div class="form-group">
+                        <label for="widthInput">宽度（格子数）</label>
+                        <input type="number" id="widthInput" value="28" min="5" max="100">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="heightInput">高度（格子数）</label>
+                        <input type="number" id="heightInput" value="38" min="5" max="100">
+                    </div>
+                    
+                    <div class="button-group">
+                        <button class="config-button primary" onclick="createProject()">
+                            <span class="button-icon">🎯</span>
+                            开始项目
+                        </button>
+                        <button class="config-button secondary" onclick="showHomePage()">
+                            <span class="button-icon">🏠</span>
+                            返回首页
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 十字绣工作页面 -->
+    <div id="workPage" class="page">
+        <!-- 统计栏 -->
+        <div class="stats-bar">
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-label">总格子</div>
+                    <div class="stat-value" id="totalCells">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">已完成</div>
+                    <div class="stat-value completed" id="completedCells">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">部分完成</div>
+                    <div class="stat-value partial" id="partialCells">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">完成率</div>
+                    <div class="stat-value" id="completionRate">0%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 网格容器 -->
+        <div class="grid-container">
+            <div class="canvas-wrapper">
+                <canvas id="gridCanvas" width="800" height="600"></canvas>
+            </div>
+        </div>
+
+        <!-- 底部按钮栏 -->
+        <div class="button-bar">
+            <div class="button-bar-container">
+                <div class="button-group-left">
+                    <button class="action-button primary" onclick="saveProject()">
+                        <span class="button-icon">💾</span>
+                        保存项目
+                    </button>
+                    <button class="action-button danger" onclick="clearGrid()">
+                        <span class="button-icon">🗑️</span>
+                        清空网格
+                    </button>
+                    <button class="action-button secondary" onclick="randomPoint()">
+                        <span class="button-icon">🎲</span>
+                        随机一点
+                    </button>
+                </div>
+                <div class="info-section">
+                    <div class="operation-tips">
+                        <span class="tip-item">💡 左键：完成格子</span>
+                        <span class="tip-item">💡 右键：部分完成</span>
+                    </div>
+                </div>
+                <div class="button-group-right">
+                    <button class="action-button secondary" onclick="showHomePage()">
+                        <span class="button-icon">🏠</span>
+                        返回首页
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 文件输入（隐藏） -->
+    <input type="file" id="fileInput" accept=".json" style="display: none;" onchange="handleFileLoad(event)">
+
+    <script src="script.js"></script>
+</body>
+</html>

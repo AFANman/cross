@@ -1,0 +1,422 @@
+/* 现代化配色方案 */
+:root {
+    --primary: #4a90e2;
+    --secondary: #7ed321;
+    --accent: #f5a623;
+    --background: #f8f9fa;
+    --surface: #ffffff;
+    --text-primary: #2c3e50;
+    --text-secondary: #7f8c8d;
+    --border: #e1e8ed;
+    --success: #27ae60;
+    --warning: #f39c12;
+    --danger: #e74c3c;
+    --completed: #2ecc71;
+    --partial: #3498db;
+    --grid-line: #ddd;
+    --shadow: rgba(0, 0, 0, 0.1);
+    --shadow-hover: rgba(0, 0, 0, 0.15);
+}
+
+/* 基础样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Microsoft YaHei", "微软雅黑", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* 页面容器 */
+.page {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+}
+
+.page.active {
+    display: block;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+/* 首页样式 */
+.title-section {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.main-title {
+    font-size: 3rem;
+    font-weight: bold;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+    text-shadow: 0 2px 4px var(--shadow);
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+}
+
+.button-section {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.main-button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 40px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px var(--shadow);
+    min-width: 200px;
+    justify-content: center;
+}
+
+.main-button.primary {
+    background: linear-gradient(135deg, var(--primary), #357abd);
+    color: white;
+}
+
+.main-button.secondary {
+    background: linear-gradient(135deg, var(--secondary), #6bb91a);
+    color: white;
+}
+
+.main-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--shadow-hover);
+}
+
+.button-icon {
+    font-size: 1.3rem;
+}
+
+/* 配置页面样式 */
+.config-card {
+    background: var(--surface);
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px var(--shadow);
+    max-width: 500px;
+    width: 100%;
+}
+
+.config-title {
+    font-size: 2rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 10px;
+    color: var(--text-primary);
+}
+
+.config-subtitle {
+    text-align: center;
+    color: var(--text-secondary);
+    margin-bottom: 30px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.button-group {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.config-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex: 1;
+    justify-content: center;
+}
+
+.config-button.primary {
+    background: var(--primary);
+    color: white;
+}
+
+.config-button.secondary {
+    background: var(--text-secondary);
+    color: white;
+}
+
+.config-button:hover {
+    transform: translateY(-1px);
+    opacity: 0.9;
+}
+
+/* 工作页面样式 */
+#workPage {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* 统计栏样式 */
+.stats-bar {
+    background: linear-gradient(135deg, var(--surface), #f1f3f4);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 0;
+    box-shadow: 0 2px 8px var(--shadow);
+}
+
+.stats-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    padding: 0 20px;
+}
+
+.stat-card {
+    background: var(--surface);
+    padding: 20px 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 12px var(--shadow);
+    min-width: 140px;
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.stat-value {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--text-primary);
+}
+
+.stat-value.completed {
+    color: var(--completed);
+}
+
+.stat-value.partial {
+    color: var(--partial);
+}
+
+/* 网格容器样式 */
+.grid-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow: hidden;
+}
+
+.canvas-wrapper {
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 4px 16px var(--shadow);
+    background: var(--surface);
+    overflow: auto;
+    max-width: 100%;
+    max-height: 100%;
+}
+
+#gridCanvas {
+    display: block;
+    cursor: crosshair;
+}
+
+/* 底部按钮栏样式 */
+.button-bar {
+    background: var(--surface);
+    border-top: 3px solid var(--primary);
+    padding: 20px 0;
+    box-shadow: 0 -2px 8px var(--shadow);
+}
+
+.button-bar-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.button-group-left,
+.button-group-right {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.action-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px var(--shadow);
+}
+
+.action-button.primary {
+    background: var(--primary);
+    color: white;
+}
+
+.action-button.secondary {
+    background: var(--text-secondary);
+    color: white;
+}
+
+.action-button.danger {
+    background: var(--danger);
+    color: white;
+}
+
+.action-button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px var(--shadow-hover);
+}
+
+.info-section {
+    flex: 1;
+    text-align: center;
+}
+
+.operation-tips {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.tip-item {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .main-title {
+        font-size: 2rem;
+    }
+    
+    .button-section {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .main-button {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    .stats-container {
+        gap: 15px;
+    }
+    
+    .stat-card {
+        min-width: 120px;
+        padding: 15px 20px;
+    }
+    
+    .button-bar-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .operation-tips {
+        gap: 10px;
+    }
+    
+    .tip-item {
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .config-card {
+        padding: 30px 20px;
+        margin: 20px;
+    }
+    
+    .button-group {
+        flex-direction: column;
+    }
+    
+    .stats-container {
+        flex-direction: column;
+        align-items: center;
+    }
+}
